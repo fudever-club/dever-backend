@@ -12,7 +12,7 @@
 - Acceptance runs suppressed Telegram alerts using temporary systemd overrides. Those overrides were removed; the original alert configuration remains available to scheduled jobs. No test message was sent.
 - Detailed evidence and limitations: [migration audit](../../wiki/audits/2026-12-19-personal-ops-migration.md).
 - Daily checks, incident response, secret handling, restore limitations, and future migration procedure: [Vietnamese operations runbook](../../wiki/concepts/Backup-Operations.md).
-- Reviewed publication: [dever-backend backup operations docs](https://github.com/fudever-club/dever-backend/tree/docs/personal-backup-migration-20261219/docs/backup-operations), commit `b039cc5`. This is a separate docs branch; it has not been merged into main. Public copies replace host addresses and instance identifiers with placeholders; the internal server copy retains the operational inventory.
+- Published documentation: [dever-backend backup operations docs on main](https://github.com/fudever-club/dever-backend/tree/main/docs/backup-operations). Initial publication was on the docs branch at `b039cc5`; dated audit entries retain that history. Public copies replace host addresses and instance identifiers with placeholders; the internal server copy retains the operational inventory.
 
 ### Recovery after Oracle decommission
 
