@@ -21,6 +21,10 @@
 
 ---
 
+## Vận hành backup và bàn giao hạ tầng
+
+Xem [knowledge base vận hành backup](docs/backup-operations/README.md) để tra cứu lịch chạy trên máy cá nhân, kiểm tra hằng ngày, xử lý lỗi, rollback về Oracle và bằng chứng kiểm tra di dời ngày 19/12/2026. Bản Git đã thay địa chỉ quản trị bằng ký hiệu; inventory thật và credentials được giữ riêng.
+
 ## 🌐 Tổng Quan Phân Hệ (Overview)
 
 `dever-backend` là hạt nhân xử lý dữ liệu và cổng API tập trung cho toàn bộ hệ sinh thái Web FU-DEVER:

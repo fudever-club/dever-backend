@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-19T13:18:53Z",
+  "active_host": "${OPS_HOST}",
+  "standby_host": "${ORACLE_STANDBY_HOST}",
+  "destination_timers": "enabled and active",
+  "oracle_timers": "disabled and inactive",
+  "windows_tasks": "DEVER atlas-backup, DEVER drift-watch, DEVER-DB-Backup all Disabled",
+  "production_backup": {
+    "completed_at_utc": "2026-12-19T13:12:57Z",
+    "collections": 30,
+    "records_from_independent_readback": 471,
+    "bytes": 412841,
+    "prefix": "backups/2026-12-19/",
+    "checks": ["PUT", "HEAD length", "independent GET", "JSON array parse"]
+  },
+  "production_drift_completed_at_utc": "2026-12-19T13:13:02Z",
+  "calendar_trigger_probe": {
+    "separate_transient_timer": true,
+    "completed_at_utc": "2026-12-19T13:17:05Z",
+    "result": "DRIFT_WATCH_OK; four deployments IN-SYNC",
+    "alerts_suppressed": true,
+    "transient_units_unloaded": true
+  },
+  "next_daily_runs_vietnam": {
+    "drift": "2026-12-20T03:00:00+07:00",
+    "backup": "2026-12-20T03:30:00+07:00"
+  },
+  "permissions_checked": true,
+  "configuration_values_disclosed": false,
+  "production_acceptance_overrides_remaining": false,
+  "limits": [
+    "Future production daily execution not yet observed",
+    "Host reboot not tested",
+    "Full isolated MongoDB restoration not performed",
+    "Telegram delivery not tested",
+    "Existing JSON backup format is not a transactionally consistent BSON snapshot"
+  ]
+}
