@@ -3,7 +3,7 @@
 ## Current host — moved 2026-12-19
 
 - Active host: `${OPS_HOST}`, Ubuntu 22.04.5 LTS, x86_64. SSH administration uses the owner's existing Ed25519 key; jobs run as `deverops`, not root.
-- Both timers are enabled and active on this host. The Oracle timers and all three known Windows backup/drift tasks are disabled. The Oracle instance is retained for rollback; it has not been deleted or stopped.
+- Both timers are enabled and active on this host. All three known Windows backup/drift tasks are disabled. The Oracle VM and its 50 GB boot volume were subsequently deleted with explicit user authorization; both OCI lifecycle states were verified `TERMINATED` at 2026-12-19 13:58:29 UTC. Oracle is no longer a rollback host. See the [decommission audit](../../wiki/audits/2026-12-19-oracle-decommission.md).
 - Schedules remain 03:00 (drift) and 03:30 (backup), explicitly `Asia/Ho_Chi_Minh`. The host timezone remains UTC. Next scheduled runs at cutover: 2026-12-20 03:00/03:30 Vietnam time.
 - Source, locked dependencies, and service/timer definitions were copied from the running Oracle installation without changes. Configuration was transferred over SSH without a local secrets file; equality and permissions were checked.
 - Runtime: official Node.js 22.22.1 Linux x64 archive, checked against the release's `SHASUMS256.txt`, installed under `/usr/local/lib/nodejs/`; `/usr/bin/node` points to this runtime. Dependencies, including Railway CLI, retain the Oracle versions.
@@ -12,30 +12,20 @@
 - Acceptance runs suppressed Telegram alerts using temporary systemd overrides. Those overrides were removed; the original alert configuration remains available to scheduled jobs. No test message was sent.
 - Detailed evidence and limitations: [migration audit](../../wiki/audits/2026-12-19-personal-ops-migration.md).
 - Daily checks, incident response, secret handling, restore limitations, and future migration procedure: [Vietnamese operations runbook](../../wiki/concepts/Backup-Operations.md).
+- Reviewed publication: [dever-backend backup operations docs](https://github.com/fudever-club/dever-backend/tree/docs/personal-backup-migration-20261219/docs/backup-operations), commit `b039cc5`. This is a separate docs branch; it has not been merged into main. Public copies replace host addresses and instance identifiers with placeholders; the internal server copy retains the operational inventory.
 
-### Rollback to Oracle
+### Recovery after Oracle decommission
 
-Disable timers on the current host and wait for any running jobs to finish before re-enabling Oracle timers. Do not run both schedulers concurrently: backup keys use a daily UTC date and can be overwritten by another run on the same day.
+The previous Oracle VM and boot disk have been permanently terminated. The previous rollback instructions are historical and no longer apply. To recover from an active-host failure, provision a replacement host and follow the single-scheduler migration procedure in the runbook. Source, locked dependencies, runtime version, credentials and documents are present on the active host; the administrator must maintain a separate secure recovery copy of credentials.
 
-```sh
-# Current host (${OPS_HOST})
-sudo systemctl disable --now dever-backup.timer dever-drift.timer
-sudo systemctl is-active dever-backup.service dever-drift.service
-# If either job is still active, wait for completion before proceeding.
-
-# Oracle host (${ORACLE_STANDBY_HOST}), after current-host jobs have finished
-sudo systemctl enable --now dever-backup.timer dever-drift.timer
-sudo systemctl list-timers 'dever-*' --all
-```
-
-If the current host is unreachable, ensure its scheduler cannot resume unexpectedly before activating the Oracle scheduler. Persistent timers can catch up immediately on activation.
+Disable timers on the active host and wait for running jobs to finish before enabling a replacement scheduler. If the active host is unreachable, isolate it so it cannot return and run concurrently. Backup keys use a daily UTC date and can be overwritten by another run on the same day. Persistent timers can catch up immediately on activation. Atlas and R2 remain unchanged by the Oracle termination.
 
 ## Historical Oracle installation — 2026-11-08
 
 Created 2026-11-08 at the user's request. Replaces Windows tasks `DEVER atlas-backup` and `DEVER drift-watch` after live verification.
 
-- Host: `ubuntu@${ORACLE_STANDBY_HOST}`, instance `dever-ops-scheduler`, ap-singapore-2.
-- Instance: `REDACTED_INSTANCE_ID`.
+- Host: `ubuntu@${ORACLE_FORMER_HOST}`, instance `dever-ops-scheduler`, ap-singapore-2.
+- Instance: `REDACTED_RESOURCE_ID`.
 - Shape: VM.Standard.E2.1.Micro, 1 GB RAM; new 50 GB boot volume; 1 GB swap.
 - Old 200 GB detached ARM boot volume was permanently deleted with explicit user authorization. It was not migrated or retained.
 - `/opt/dever-ops/jobs.cjs`, `package.json`, and `package-lock.json`: deployed source and locked dependencies.

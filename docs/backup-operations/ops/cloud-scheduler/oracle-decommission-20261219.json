@@ -1,0 +1,37 @@
+{
+  "operation": "authorized Oracle scheduler VM and boot volume deletion",
+  "instance_name": "dever-ops-scheduler",
+  "region": "ap-singapore-2",
+  "instance_state": "TERMINATED",
+  "boot_volume_state": "TERMINATED",
+  "boot_volume_size_gb": 50,
+  "attached_data_volumes_before_deletion": 0,
+  "termination_requested_at_utc": "2026-12-19T13:57:00Z",
+  "termination_verified_at_utc": "2026-12-19T13:58:29Z",
+  "post_deletion_checks_at_utc": "2026-12-19T13:59:06Z",
+  "active_host": "${OPS_HOST}",
+  "active_timers": "enabled and active",
+  "post_deletion_drift": "DRIFT_WATCH_OK; all four deployments IN-SYNC",
+  "r2_history_before_and_after": {
+    "objects": 1791,
+    "utc_dates": 61,
+    "earliest_date": "2026-10-08",
+    "latest_date": "2026-12-19"
+  },
+  "latest_backup_readback_before_and_after": {
+    "prefix": "backups/2026-12-19/",
+    "collections": 30,
+    "records": 471,
+    "bytes": 412841
+  },
+  "preserved_oracle_service_journal_bytes": 210941,
+  "oracle_rollback_available": false,
+  "r2_objects_deleted": false,
+  "atlas_data_mutated": false,
+  "other_oracle_resources_deleted": false,
+  "limits": [
+    "No full historical-object readback or isolated MongoDB restore",
+    "Next production daily timer, host reboot and Telegram delivery not yet verified",
+    "No claim that all tenancy resources were removed or future billing is zero"
+  ]
+}

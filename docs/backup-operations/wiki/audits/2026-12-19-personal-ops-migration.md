@@ -1,5 +1,7 @@
 # Oracle to personal-host scheduler migration — 2026-12-19
 
+**Subsequent change:** after this migration acceptance, the user authorized permanent Oracle cleanup. The old VM and boot disk are now terminated; retention/rollback statements below describe the earlier acceptance snapshot. Use the [decommission audit](2026-12-19-oracle-decommission.md) and current runbook for present recovery instructions.
+
 ## Authorization and scope
 
 The user authorized moving the DEVER backup scheduler and necessary setup from Oracle to `${OPS_HOST}`. Only scheduler infrastructure, administrative SSH access, and workspace operations documentation were changed. Application repositories were not edited; `dever-backend` was clean at inspection. No deployment, DNS change, production database mutation, Oracle deletion, or test message was performed.
@@ -62,3 +64,9 @@ The user requested a second infrastructure review, an updated knowledge base, co
 The new [operations runbook](../concepts/Backup-Operations.md) records incident handling, UTC object dates, secret paths/permissions, safe maintenance, single-scheduler rollback, and the limitations of the historical restore scripts. Readback and successful scheduling are not represented as a guarantee against every future failure.
 
 Documentation validation covered eight changed/new Markdown/JSON files: migration links, balanced code fences, JSON parsing, credential-pattern checks and syntax-only `sh -n` validation of eight shell blocks. These checks did not execute the maintenance/restore snippets. The workspace root README already links to an absent `LICENSE`; this existing link is outside the migration additions and was not treated as a successful link check. No application lint/typecheck/build/browser suite was run for the documentation changes.
+
+## Publication to dever-backend
+
+After the user selected `dever-backend`, a separate linked checkout was created at `LOCAL_DOCS_WORKTREE`, based on clean `origin/main` at `90e30e4`. Seven explicitly staged Markdown/JSON files were committed as `b039cc55442e7b1d4cb89770b4b8bc2278724ee1` and pushed to `origin/docs/personal-backup-migration-20261219`. `git ls-remote` confirmed that exact commit on the remote branch. Main was not changed and no application deployment was requested.
+
+Published entry point: [backend backup operations docs](https://github.com/fudever-club/dever-backend/tree/docs/personal-backup-migration-20261219/docs/backup-operations). Six package files passed local-link/anchor, JSON, host/instance redaction and six shell-block syntax checks. An SSH-side comparison against real configuration values confirmed those secrets are absent from the export. `git diff --cached --check` passed. Existing application source, credentials and backup data were not included in the commit. Workspace knowledge-base pointers and the internal server copy are maintained separately from this public export.

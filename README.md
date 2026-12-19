@@ -23,7 +23,7 @@
 
 ## Vận hành backup và bàn giao hạ tầng
 
-Xem [knowledge base vận hành backup](docs/backup-operations/README.md) để tra cứu lịch chạy trên máy cá nhân, kiểm tra hằng ngày, xử lý lỗi, rollback về Oracle và bằng chứng kiểm tra di dời ngày 19/12/2026. Bản Git đã thay địa chỉ quản trị bằng ký hiệu; inventory thật và credentials được giữ riêng.
+Xem [knowledge base vận hành backup](docs/backup-operations/README.md) để tra cứu lịch chạy trên máy cá nhân, kiểm tra hằng ngày, xử lý lỗi, dựng máy thay thế và bằng chứng di dời/xóa Oracle ngày 19/12/2026. Bản Git đã thay địa chỉ quản trị bằng ký hiệu; inventory thật và credentials được giữ riêng.
 
 ## 🌐 Tổng Quan Phân Hệ (Overview)
 

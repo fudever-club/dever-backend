@@ -25,7 +25,7 @@ flowchart LR
 | Cấu hình bí mật | `/etc/dever-ops/secrets.json`, `root:deverops`, `0640`; thư mục cha `0750` |
 | Giới hạn mỗi service | 650 MiB RAM, timeout 20 phút; chưa đo đỉnh RAM thực tế |
 | Timer | `dever-drift.timer` 03:00; `dever-backup.timer` 03:30; `Asia/Ho_Chi_Minh`, `Persistent=true` |
-| Máy dự phòng rollback | Oracle `${ORACLE_STANDBY_HOST}`; hai timer đang disabled/inactive |
+| Oracle cũ | VM và boot disk 50 GB đã được xác nhận `TERMINATED` lúc 13:58:29 UTC ngày 19/12/2026; không còn máy dự phòng rollback |
 
 Máy được kiểm tra có 1 CPU logic, khoảng 23,4 GiB RAM và 76 GB đĩa trống. Đây là cấu hình toàn máy lúc kiểm tra, không phải tài nguyên đã dành riêng cho DEVER. Backup tải trọn từng collection vào RAM trước khi gửi; cần đo lại khi collection lớn lên. Đĩa không chứa toàn bộ lịch sử backup R2.
 
@@ -121,13 +121,17 @@ Hai script lịch sử `ops-restore-insert.js`/`ops-restore-verify.js` ở works
 
 Sau di dời đã kiểm tra GET/JSON/byte equality trên bản thử và GET/JSON trên bản chính thức. Chưa thực hiện restore MongoDB đầy đủ, reboot host hoặc quan sát lịch 03:00/03:30 tiếp theo. Những giới hạn này phải được giữ trong bàn giao, không đổi thành cam kết “không thể có lỗi”.
 
-## 8. Rollback hoặc di dời lần sau
+## 8. Phục hồi hoặc di dời lần sau
+
+Sau quyết định xóa Oracle ngày 19/12/2026, không còn phương án bật lại máy Oracle cũ. Muốn thay máy chính phải dựng một máy mới; duy trì bản khôi phục credentials riêng, không chỉ dựa vào cấu hình trên máy đang hoạt động. Lịch sử backup vẫn ở R2, không nằm trên boot disk Oracle.
+
+Sau khi xóa Oracle, server mới vẫn truy cập được 1.791 object thuộc 61 ngày backup trên R2; bản mới nhất được đọc lại đủ 30 collection, 471 bản ghi, 412841 byte. Đây là kết quả tại thời điểm kiểm tra, không phải xác nhận đã restore toàn bộ lịch sử. Log systemd cũ được lưu riêng tại `/var/log/dever-migration/oracle-scheduler-journal-20261219.log`, quyền `root:deverops 0640`. Xem [biên bản xóa Oracle](../audits/2026-12-19-oracle-decommission.md).
 
 1. Chuẩn bị máy đích và kiểm tra kết nối, user, runtime, source, quyền secrets, lịch và backup thử riêng.
 2. Tắt timer trên máy đang hoạt động; **đợi cả backup và drift kết thúc**. Tắt timer không tự dừng service đang chạy.
 3. Chạy acceptance trên máy đích, đọc lại R2 và kiểm tra log.
 4. Chỉ bật timer máy đích sau khi kiểm tra thành công; xác nhận timer máy cũ vẫn disabled/inactive.
-5. Nếu phải quay về Oracle, dùng [lệnh rollback](../../ops/cloud-scheduler/README.md#rollback-to-oracle). Nếu máy mới không truy cập được, bảo đảm nó không thể tự quay lại chạy lịch cùng Oracle.
+5. Khi máy chính lỗi, dùng [quy trình phục hồi sau khi bỏ Oracle](../../ops/cloud-scheduler/README.md#recovery-after-oracle-decommission). Nếu máy chính không truy cập được, bảo đảm nó không thể tự quay lại chạy lịch cùng máy thay thế.
 6. Giữ máy cũ trong thời gian xác minh; chỉ xóa máy/ổ đĩa khi chủ hệ thống cho phép riêng. Cập nhật inventory, biên bản kiểm tra và bản docs trên server.
 
 ## 9. Điểm đọc tài liệu
@@ -135,4 +139,4 @@ Sau di dời đã kiểm tra GET/JSON/byte equality trên bản thử và GET/JS
 - Knowledge base: [wiki index](../index.md).
 - Vận hành: tài liệu này và [operations README](../../ops/cloud-scheduler/README.md).
 - Bằng chứng có ngày tháng: [migration audit](../audits/2026-12-19-personal-ops-migration.md).
-- Bản Git sử dụng biến `OPS_HOST`/`ORACLE_STANDBY_HOST`; lấy địa chỉ thực tế từ bàn giao nội bộ. Không xuất bản secrets hoặc dữ liệu backup.
+- Bản Git thay địa chỉ quản trị bằng ký hiệu; lấy inventory thực tế từ bàn giao nội bộ. Không xuất bản secrets hoặc dữ liệu backup.
